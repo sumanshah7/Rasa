@@ -1,0 +1,16 @@
+version: "3.1"
+
+flows:
+  caldwell_info_flow:
+    description: Provides Caldwell University information.
+    steps:
+      - action: utter_caldwell_admissions
+      - action: utter_caldwell_tuition
+      - action: utter_caldwell_financial_aid
+      - action: utter_caldwell_scholarships
+      - action: utter_caldwell_contact
+
+  pattern_chitchat:
+    description: Handle off-topic small talk.
+    steps:
+      - action: utter_free_chitchat_response

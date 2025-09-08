@@ -1,0 +1,73 @@
+version: "3.1"
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+
+intents:
+  - ask_caldwell_admissions
+  - ask_caldwell_tuition
+  - ask_caldwell_financial_aid
+  - ask_caldwell_scholarships
+  - ask_caldwell_contact
+  - chitchat
+
+responses:
+  utter_caldwell_admissions:
+    - text: |
+        **Caldwell University Admissions Info:**
+        - Programs include First-Year, Transfer, International, Second Degree Nursing, Graduate.
+        - Graduate programs mostly rolling admission except **Ph.D. in ABA (Deadline Dec 1).**
+        - Application steps:
+          1. Submit application (Common or Cougar).
+          2. Submit transcripts to the appropriate office (undergrad/grad).
+        - Official details at: admissions@caldwell.edu
+
+  utter_caldwell_tuition:
+    - text: |
+        **Tuition & Fees 2025-2026:**
+        - **Undergrad Full-Time:** $19,910 per semester
+        - **Comprehensive Fee:** $1,150
+        - **Technology Fee:** $175
+        - **Room & Meal (resident):** $3,913 + $3,465
+        - **Total (Resident):** $28,613 | **Total (Commuter):** $21,235
+        - Graduate programs vary by program (MS Nursing: $564/credit, MBA: $761/credit, etc.)
+
+  utter_caldwell_financial_aid:
+    - text: |
+        **Caldwell Financial Aid:**
+        - FAFSA Code: 002598
+        - Federal & NJ State Grants, Caldwell Scholarships
+        - Caldwell Commitment (Full tuition for eligible NJ Pell+TAG students with 3.0+ GPA)
+        - Contact: financialaid@caldwell.edu | 973-618-3221
+
+  utter_caldwell_scholarships:
+    - text: |
+        **Scholarships & Grants:**
+        - Academic Scholarships (up to $27,000 based on GPA)
+        - Caldwell Commitment (Full tuition for eligible NJ students)
+        - Gold Ribbon Award, Legacy Award, Catholic HS Scholarship, Talent, SMART, S-STEM, and more.
+        - Specialty scholarships like Dr. Barbara Detrick Endowed Scientific Scholarship, Phi Theta Kappa, HITEC Foundation.
+        - Need-based aid also available via FAFSA.
+
+  utter_caldwell_contact:
+    - text: |
+        **Key Contacts:**
+        - Admissions: admissions@caldwell.edu | 973-618-3500
+        - Financial Aid: financialaid@caldwell.edu | 973-618-3221
+        - Student Accounts: studentaccounts@caldwell.edu | 973-618-3545
+        - Campus Info: 120 Bloomfield Avenue, Caldwell, NJ 07006
+
+  utter_free_chitchat_response:
+    - text: "placeholder"
+      metadata:
+        rephrase: true
+        rephrase_prompt: |
+          The following is a conversation with an AI assistant built with Rasa.
+          The assistant specializes in **Caldwell University admissions, scholarships, tuition, and general info.**
+          The assistant is helpful, friendly, and informative.
+          The user is making small talk, and the assistant should keep it light but can also offer admissions or tuition help if relevant.
+          Context / previous conversation with the user:
+          {{history}}
+          {{current_input}}
+          Suggested AI Response:
